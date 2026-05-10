@@ -1,0 +1,13 @@
+{
+  "name": "practice22-loadbalancer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Практика 22: балансировка нагрузки (Node.js + Nginx + HAProxy)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

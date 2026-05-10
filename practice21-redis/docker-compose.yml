@@ -1,0 +1,17 @@
+services:
+  redis:
+    image: redis:7-alpine
+    # Порт 6379 не пробрасываем на хост: api ходит к Redis по имени сервиса внутри сети compose.
+    # Так не конфликтует с уже запущенным на машине Redis/Docker на :6379.
+
+  api:
+    build: ./backend
+    # На хосте :3011 → в контейнере :3001 (обход глюнов Docker Desktop на проброс :3001 и конфликтов порта).
+    # curl: http://127.0.0.1:3011/api/...
+    # Фронт: скопируйте frontend/.env.docker в frontend/.env.local
+    ports:
+      - "127.0.0.1:3011:3001"
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - redis
